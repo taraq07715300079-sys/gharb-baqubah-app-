@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>منصة غرب بعقوبة</title>
+  <meta name="theme-color" content="#163b4b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #163b4b;
+      --primary-dark: #0f2935;
+      --gold: #eab308;
+      --danger: #dc2626;
+      --bg: #eef3f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe4ea;
+      --fb: #1877f2;
+      --tt: #000000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 82px; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+    .brand-text span { font-size: 11px; color: #fde047; display: block; }
+
+    .social-top { display: flex; gap: 6px; flex-shrink: 0; }
+    .social-btn {
+      text-decoration: none; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 6px 9px; border-radius: 18px; display: inline-flex; align-items: center;
+    }
+    .btn-fb { background: var(--fb); }
+    .btn-tt { background: var(--tt); border: 1px solid rgba(255,255,255,0.25); }
+
+    .install-banner {
+      display: none;
+      background: #fef9c3;
+      border-bottom: 1px solid #fde047;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .install-banner.show { display: flex; }
+    .install-banner span { font-size: 12px; font-weight: 700; color: var(--primary-dark); }
+    .install-btn {
+      background: var(--primary); color: var(--gold); border: none;
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ticker-wrap {
+      background: var(--danger);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .ticker-label {
+      background: #991b1b;
+      padding: 0 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    .ticker-content {
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: ticker 22s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      background: var(--bg); color: var(--text); border: none;
+      padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: var(--gold); }
+
+    .container { padding: 14px; max-width: 680px; margin: 0 auto; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card); border-radius: 14px; overflow: hidden;
+      margin-bottom: 14px; border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(22, 59, 75, 0.06);
+    }
+    .card-hero {
+      width: 100%; height: 170px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .card-hero img.bg-logo {
+      width: 96px; height: 96px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--gold); opacity: 0.92;
+    }
+    .card-body { padding: 14px; }
+    .badge {
+      display: inline-block; background: #fef9c3; color: #854d0e;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 6px;
+    }
+    .badge.urgent { background: #fee2e2; color: var(--danger); }
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; line-height: 1.45; }
+    .card-text { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px;
+    }
+
+    .box-dark {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 18px; border-radius: 14px; text-align: center; margin-bottom: 14px;
+    }
+    .box-dark h3 { font-size: 17px; margin-bottom: 6px; color: var(--gold); }
+    .box-dark p { font-size: 13px; color: #e2e8f0; margin-bottom: 14px; }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .action-btn {
+      display: inline-block; text-decoration: none; text-align: center;
+      background: var(--primary); color: #fff; padding: 11px 16px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .action-btn.gold { background: var(--gold); color: var(--primary-dark); font-weight: 800; }
+
+    .form-card {
+      background: #fff; padding: 16px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 13px;
+    }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 0; z-index: 100;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      font-size: 11px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; cursor: pointer; flex: 1;
+    }
+    .nav-item span.icon { font-size: 18px; }
+    .nav-item.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="شعار منصة غرب بعقوبة" />
+      <div class="brand-text">
+        <h1>منصة غرب بعقوبة</h1>
+        <span>أخبار · خدمات · مناشدات</span>
+      </div>
+    </div>
+    <div class="social-top">
+      <a href="https://www.facebook.com/share/1CCkjXtwRL/" target="_blank" rel="noopener" class="social-btn btn-fb">فيسبوك</a>
+      <a href="https://www.tiktok.com/@ahl.ri?_r=1&_t=ZS-9CN9cpxp39W" target="_blank" rel="noopener" class="social-btn btn-tt">تيك توك</a>
+    </div>
+  </header>
+
+  <div class="install-banner" id="installBanner">
+    <span>📲 ثبّت تطبيق منصة غرب بعقوبة على هاتفك</span>
+    <button class="install-btn" id="installBtn">تثبيت الآن</button>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-label">عاجل</div>
+    <div class="ticker-content">
+      🔴 أهلاً بكم في التطبيق الرسمي لمنصة غرب بعقوبة • تابعوا تغطياتنا المباشرة على فيسبوك وتيك توك • أرسل مناشدتك أو شكواك من قسم "صوت المواطن".
+    </div>
+  </div>
+
+  <div class="tabs" id="newsTabs">
+    <button class="tab active" onclick="filterNews('all', this)">الكل</button>
+    <button class="tab" onclick="filterNews('local', this)">أخبار محلية</button>
+    <button class="tab" onclick="filterNews('service', this)">خدمات وبلدية</button>
+    <button class="tab" onclick="filterNews('appeal', this)">مناشدات</button>
+  </div>
+
+  <div class="container">
+    <section id="sec-news" class="section active">
+      <div id="newsFeed"></div>
+    </section>
+
+    <section id="sec-videos" class="section">
+      <div class="box-dark">
+        <h3>🎥 فيديوهات وتغطيات غرب بعقوبة</h3>
+        <p>شاهد أحدث المقاطع الميدانية، المبادرات، والفيديوهات القصيرة مباشرة على صفحاتنا الرسمية.</p>
+        <div class="btn-row">
+          <a href="https://www.tiktok.com/@ahl.ri?_r=1&_t=ZS-9CN9cpxp39W" target="_blank" rel="noopener" class="action-btn" style="background:#000; border:1px solid rgba(255,255,255,0.25);">فتح تيك توك (@ahl.ri)</a>
+          <a href="https://www.facebook.com/share/1CCkjXtwRL/" target="_blank" rel="noopener" class="action-btn" style="background:#1877f2;">فتح صفحة فيسبوك</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-report" class="section">
+      <div class="form-card">
+        <h2 style="font-size:17px; margin-bottom:6px; color:var(--primary);">📢 صوت المواطن - أرسل مناشدة</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">اكتب تفاصيل الشكوى أو الخبر ليتم تجهيز رسالته وإرسالها لإدارة المنصة.</p>
+        <form onsubmit="sendReport(event)">
+          <div class="form-group">
+            <label>الاسم (اختياري)</label>
+            <input type="text" id="rName" placeholder="مثال: مواطن من غرب بعقوبة" />
+          </div>
+          <div class="form-group">
+            <label>المنطقة</label>
+            <select id="rArea">
+              <option>الكاطون</option>
+              <option>الرازي</option>
+              <option>الرحمة</option>
+              <option>شارع أبو رباح</option>
+              <option>مناطق أخرى في غرب بعقوبة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التفاصيل</label>
+            <textarea id="rMsg" rows="4" required placeholder="اكتب المناشدة أو الخبر..."></textarea>
+          </div>
+          <button type="submit" class="action-btn gold" style="width:100%;">نسخ الرسالة وفتح فيسبوك للنشر/المراسلة</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="sec-admin" class="section">
+      <div class="form-card">
+        <h2 style="font-size:17px; margin-bottom:6px; color:var(--primary);">✏️ إضافة خبر سريع (تجريبي على جهازك)</h2>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">الأخبار التي تضيفها هنا تُحفظ في متصفح جهازك الحالي.</p>
+        <form onsubmit="addNews(event)">
+          <div class="form-group">
+            <label>التصنيف</label>
+            <select id="nCat">
+              <option value="local">أخبار محلية</option>
+              <option value="service">خدمات وبلدية</option>
+              <option value="appeal">مناشدات</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>عنوان الخبر</label>
+            <input type="text" id="nTitle" required placeholder="اكتب عنوان الخبر..." />
+          </div>
+          <div class="form-group">
+            <label>نص الخبر</label>
+            <textarea id="nText" rows="3" required placeholder="اكتب تفاصيل الخبر..."></textarea>
+          </div>
+          <button type="submit" class="action-btn" style="width:100%;">نشر الخبر داخل التطبيق</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchSection('news', this)">
+      <span class="icon">📰</span><span>الأخبار</span>
+    </button>
+    <button class="nav-item" onclick="switchSection('videos', this)">
+      <span class="icon">🎬</span><span>الفيديوهات</span>
+    </button>
+    <button class="nav-item" onclick="switchSection('report', this)">
+      <span class="icon">📢</span><span>صوت المواطن</span>
+    </button>
+    <button class="nav-item" onclick="switchSection('admin', this)">
+      <span class="icon">➕</span><span>إضافة خبر</span>
+    </button>
+  </nav>
+
+  <script>
+    const defaultNews = [
+      {
+        category: "local", badge: "أخبار محلية", urgent: true,
+        title: "أهلاً بكم في التطبيق الرسمي لمنصة غرب بعقوبة",
+        text: "متابعة مستمرة لأخبار ومبادرات وخدمات مناطق غرب بعقوبة، مع وصول سريع لصفحتنا على فيسبوك وحسابنا على تيك توك.",
+        time: "الآن"
+      },
+      {
+        category: "service", badge: "خدمات وبلدية", urgent: false,
+        title: "رصد ومتابعة شكاوى الخدمات في الأحياء السكنية",
+        text: "نستقبل مناشدات الأهالي بخصوص التبليط، النظافة، والخدمات اليومية لنقلها بوضوح.",
+        time: "اليوم"
+      }
+    ];
+
+    let newsData = JSON.parse(localStorage.getItem('gb_news') || 'null') || defaultNews;
+
+    function renderNews(filter = 'all') {
+      const feed = document.getElementById('newsFeed');
+      const items = filter === 'all' ? newsData : newsData.filter(n => n.category === filter);
+      feed.innerHTML = items.map(item => `
+        <article class="card">
+          <div class="card-hero"><img src="logo.png" class="bg-logo" alt="منصة غرب بعقوبة" /></div>
+          <div class="card-body">
+            <span class="badge ${item.urgent ? 'urgent' : ''}">${item.badge}</span>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-text">${item.text}</p>
+            <div class="card-footer">
+              <span>🕒 ${item.time}</span>
+              <span>منصة غرب بعقوبة</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterNews(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderNews(cat);
+    }
+
+    function switchSection(sec, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + sec).classList.add('active');
+      document.getElementById('newsTabs').style.display = (sec === 'news') ? 'flex' : 'none';
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function addNews(e) {
+      e.preventDefault();
+      const cat = document.getElementById('nCat').value;
+      const labels = { local: 'أخبار محلية', service: 'خدمات وبلدية', appeal: 'مناشدات' };
+      newsData.unshift({
+        category: cat,
+        badge: labels[cat],
+        urgent: cat === 'local',
+        title: document.getElementById('nTitle').value,
+        text: document.getElementById('nText').value,
+        time: 'الآن'
+      });
+      localStorage.setItem('gb_news', JSON.stringify(newsData));
+      e.target.reset();
+      renderNews('all');
+      switchSection('news', document.querySelectorAll('.nav-item')[0]);
+    }
+
+    function sendReport(e) {
+      e.preventDefault();
+      const name = document.getElementById('rName').value || 'مواطن';
+      const area = document.getElementById('rArea').value;
+      const msg = document.getElementById('rMsg').value;
+      const fullText = `مناشدة لمنصة غرب بعقوبة\nالاسم: ${name}\nالمنطقة: ${area}\nالتفاصيل: ${msg}`;
+      navigator.clipboard?.writeText(fullText);
+      alert('تم نسخ نص المناشدة. سيتم فتح صفحة فيسبوك الآن.');
+      window.open('https://www.facebook.com/share/1CCkjXtwRL/', '_blank', 'noopener');
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').classList.add('show');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').classList.remove('show');
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+
+    renderNews('all');
+  </script>
+</body>
+</html>
